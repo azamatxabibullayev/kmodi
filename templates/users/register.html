@@ -103,6 +103,13 @@
     .form-footer a:hover {
         text-decoration: underline;
     }
+
+    .error-message {
+        color: red;
+        margin-top: -15px;
+        margin-bottom: 15px;
+        font-size: 14px;
+    }
 </style>
 
 <div class="auth-wrapper">
@@ -116,19 +123,24 @@
 
         <label>{% trans form.full_name.label %}</label>
         {{ form.full_name }}
+        {% if form.full_name.errors %}<div class="error-message">{{ form.full_name.errors|striptags }}</div>{% endif %}
 
         <label>{% trans form.phone.label %}</label>
         {{ form.phone }}
+        {% if form.phone.errors %}<div class="error-message">{{ form.phone.errors|striptags }}</div>{% endif %}
 
         <label>{% trans form.password.label %}</label>
         {{ form.password }}
+        {% if form.password.errors %}<div class="error-message">{{ form.password.errors|striptags }}</div>{% endif %}
 
         <button type="submit" class="submit-btn">{% trans "Ro‘yxatdan o‘tish" %}</button>
     </form>
 
+    {% if google_login_enabled %}
     <a href="{% url 'social:begin' 'google-oauth2' %}" class="google-btn">
         {% trans "Google bilan davom eting" %}
     </a>
+    {% endif %}
 
     <div class="form-footer">
         {% trans "Allaqachon ro‘yxatdan o‘tganmisiz?" %}

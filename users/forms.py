@@ -1,8 +1,8 @@
 from django import forms
 from django.utils.translation import gettext_lazy as _
-from django.contrib.auth.forms import AuthenticationForm
-from .models import User
 from django.contrib.auth.forms import ReadOnlyPasswordHashField
+from django.contrib.auth.password_validation import validate_password
+from .models import User
 
 
 class CustomUserCreationForm(forms.ModelForm):
@@ -66,10 +66,14 @@ class RegisterForm(forms.ModelForm):
             'phone': _("Phone Number"),
         }
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['phone'].required = True
 
-class LoginForm(AuthenticationForm):
-    username = forms.CharField(label=_("Phone number"))
-    password = forms.CharField(widget=forms.PasswordInput, label=_("Password"))
+    def clean_password(self):
+        password = self.cleaned_data['password']
+        validate_password(password)
+        return password
 
 
 class ProfileUpdateForm(forms.ModelForm):
@@ -92,6 +96,10 @@ class ProfileUpdateForm(forms.ModelForm):
             'email': _("Email Address"),
         }
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.original_password = self.instance.password
+
     def clean_email(self):
         email = self.cleaned_data.get('email')
         if email:
@@ -108,11 +116,25 @@ class ProfileUpdateForm(forms.ModelForm):
                 raise forms.ValidationError(_("This phone number is already in use."))
         return phone
 
+    def clean_password(self):
+        password = self.cleaned_data.get('password')
+        if password:
+            validate_password(password, self.instance)
+        return password
+
+    def clean(self):
+        cleaned_data = super().clean()
+        if not cleaned_data.get('phone') and not cleaned_data.get('email'):
+            raise forms.ValidationError(_("Phone number or email is required"))
+        return cleaned_data
+
     def save(self, commit=True):
         user = super().save(commit=False)
         password = self.cleaned_data.get('password')
         if password:
             user.set_password(password)
+        else:
+            user.password = self.original_password
         if commit:
             user.save()
         return user

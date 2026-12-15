@@ -131,9 +131,11 @@
         <button type="submit" class="submit-btn">{% trans "Kirish" %}</button>
     </form>
 
+    {% if google_login_enabled %}
     <a href="{% url 'social:begin' 'google-oauth2' %}" class="google-btn">
         {% trans "Google bilan davom eting" %}
     </a>
+    {% endif %}
 
     <div class="form-footer">
         {% trans "Ro‘yxatdan o‘tmaganmisiz?" %}

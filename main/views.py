@@ -1,3 +1,5 @@
+import re
+
 from django.shortcuts import render, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q
@@ -5,6 +7,8 @@ from .models import (
     Category, Material, LibraryBook, SalfedjioVideo,
     YouTubeRecommendation, TeamMember
 )
+
+YOUTUBE_ID_RE = re.compile(r'[\w-]{6,20}')
 
 
 @login_required
@@ -38,17 +42,15 @@ def category_detail(request, category_id):
 
 
 @login_required
-def library_view(request):
-    books = LibraryBook.objects.all()
-    return render(request, 'main/library.html', {'books': books})
+def salfedjio_view(request):
+    videos = SalfedjioVideo.objects.all()
+    active_video = request.GET.get('video', '')
+    if not YOUTUBE_ID_RE.fullmatch(active_video):
+        active_video = ''
+    return render(request, 'main/salfedjio.html', {'videos': videos, 'active_video': active_video})
 
 
 @login_required
-def salfedjio_view(request):
-    videos = SalfedjioVideo.objects.all()
-    return render(request, 'main/salfedjio.html', {'videos': videos})
-
-
 def search_view(request):
     query = request.GET.get("q", "")
     language = request.LANGUAGE_CODE

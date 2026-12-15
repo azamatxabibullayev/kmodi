@@ -92,21 +92,6 @@
         max-width: 100%;
     }
 
-    .completion-alert {
-        margin-top: 20px;
-        padding: 10px 15px;
-        background: #d4edda;
-        border: 1px solid #c3e6cb;
-        color: #155724;
-        border-radius: 10px;
-        font-weight: bold;
-        display: none;
-    }
-
-    .completion-alert.d-block {
-        display: block;
-    }
-
     .back-link {
         margin-top: 50px;
         display: inline-block;
@@ -139,11 +124,7 @@
 
         {% if material.audio %}
         <div class="audio-box">
-            <audio
-                id="audio-{{ material.id }}"
-                class="material-audio"
-                controls
-                data-material-id="{{ material.id }}">
+            <audio controls>
                 <source src="{{ material.audio.url }}" type="audio/mpeg">
                 {% trans "Brauzeringiz audiolarni qo‘llab-quvvatlamaydi." %}
             </audio>

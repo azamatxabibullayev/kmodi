@@ -71,7 +71,7 @@
 <h2 class="video-title">{% trans "Salfedjio Darslari" %}</h2>
 
 
-<div class="video-buttons {% if request.GET.video %}hidden{% endif %}" id="video-buttons">
+<div class="video-buttons {% if active_video %}hidden{% endif %}" id="video-buttons">
     {% for video in videos %}
         <a class="btn-number" href="?video={{ video.get_video_id }}">
             {% trans "Video" %} {{ forloop.counter }}
@@ -80,11 +80,11 @@
 </div>
 
 
-{% if request.GET.video %}
+{% if active_video %}
     <div class="ratio ratio-16x9 mb-4">
         <iframe
             id="youtube-video"
-            src="https://www.youtube.com/embed/{{ request.GET.video }}?autoplay=1&enablejsapi=1"
+            src="https://www.youtube.com/embed/{{ active_video }}?autoplay=1&enablejsapi=1"
             title="YouTube video player"
             frameborder="0"
             allow="autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"

@@ -3,6 +3,7 @@ from django.contrib.auth.decorators import login_required
 from dashboard.decorators import admin_required
 from django import forms
 from django.contrib.auth import get_user_model
+from django.contrib.auth.password_validation import validate_password
 from django.utils.translation import gettext_lazy as _
 from django.utils.translation import gettext as _t
 
@@ -25,8 +26,7 @@ def dashboard_home(request):
 class CategoryForm(forms.ModelForm):
     class Meta:
         model = Category
-        fields = ['name'] + list(get_translation_fields('name'))
-        labels = {'name': _("Category Name")}
+        fields = list(get_translation_fields('name'))
 
 
 class MaterialForm(forms.ModelForm):
@@ -118,8 +118,10 @@ class StudentForm(forms.ModelForm):
         cleaned_data = super().clean()
         pw1 = cleaned_data.get("password1")
         pw2 = cleaned_data.get("password2")
-        if pw1 and pw2 and pw1 != pw2:
-            raise forms.ValidationError(_("Passwords do not match"))
+        if pw1 and pw2:
+            if pw1 != pw2:
+                raise forms.ValidationError(_("Passwords do not match"))
+            validate_password(pw1, self.instance)
         return cleaned_data
 
     def save(self, commit=True):
@@ -306,7 +308,6 @@ def team_delete(request, pk):
     return delete_view(request, pk, TeamMember, 'dashboard:team_list', _("Delete Team Member"))
 
 
-# ==== STUDENT USER CRUD ====
 @login_required
 @admin_required
 def student_list(request):

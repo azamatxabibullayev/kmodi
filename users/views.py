@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect
 from django.contrib.auth import login, authenticate, logout, update_session_auth_hash
 from django.utils.translation import gettext as _
 from django.contrib.auth.decorators import login_required
+from django.views.decorators.http import require_POST
 from .forms import RegisterForm, ProfileUpdateForm
 
 
@@ -36,6 +37,7 @@ def login_view(request):
     return render(request, 'users/login.html')
 
 
+@require_POST
 def logout_view(request):
     logout(request)
     return redirect('login')
