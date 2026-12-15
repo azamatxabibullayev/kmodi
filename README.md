@@ -1,23 +1,46 @@
-kmodi.uz — an inclusive educational platform designed to provide **equal access to learning resources** for both **visually impaired** and **sighted users**.
+# Kmodi
 
-## 🌟 Features
+## About
 
-- ✅ Role-based access: **Student**, **Admin**
-- 🌍 Multi-language support: **Uzbek**, **Russian**, **English**
-- 📘 Audio + Text materials by category (Theory / Solfeggio)
-- 🔊 Assignment support: **text**, **audio**, **image**
-- 📚 E-Library: downloadable PDF books
-- 🎥 Embedded YouTube video lectures (Solfeggio & recommendations)
-- 🛠️ Custom admin dashboard (with superuser-only admin creation)
-- 🔐 Google OAuth support for authentication
-- 📱 Responsive, mobile-friendly design (Bootstrap 5)
+A real-world commercial project built for a client. The platform ran at kmodi.uz (June–November 2025). The website is no longer active, so the source code has been made public with the client's permission.
 
----
+Kmodi is an open education platform designed to be equally usable by blind, visually impaired and sighted learners. It offers audio and text lessons grouped by category, an e-library of PDF books, video lessons, a custom admin panel for managing all content, Google login, and a fully translated interface in Uzbek, Russian and English. Built with Django, django-modeltranslation, social-auth, Bootstrap 5, PostgreSQL (SQLite for local development), WhiteNoise and Gunicorn.
 
-## 📦 Requirements
+## Screenshots
 
-- Python 3.10+
-- Django 5.x
-- PostgreSQL or SQLite
-- Docker
-- Redis (if using for caching or Celery in future)
+## How to run
+
+### Local
+
+```bash
+python -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+```
+
+Edit `.env`: set `SECRET_KEY` and `DEBUG=True`. Leave the `POSTGRES_*` values empty to use SQLite. Google login is optional and only appears when `GOOGLE_OAUTH_CLIENT_ID` and `GOOGLE_OAUTH_CLIENT_SECRET` are set.
+
+```bash
+python manage.py migrate
+python manage.py compilemessages
+python manage.py createsuperuser
+python manage.py runserver
+```
+
+The site is available at http://127.0.0.1:8000. Accounts log in with a phone number, so `createsuperuser` asks for one. The content admin panel is at `/dashboard/`.
+
+### Docker
+
+```bash
+cp .env.example .env
+```
+
+Fill in `SECRET_KEY`, `ALLOWED_HOSTS` (for example `localhost`) and the `POSTGRES_*` values in `.env`, then:
+
+```bash
+docker compose up --build
+docker compose exec web python manage.py createsuperuser
+```
+
+The site is available at http://localhost:8000.
