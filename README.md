@@ -6,7 +6,6 @@ A real-world commercial project built for a client. The platform ran at kmodi.uz
 
 Kmodi is an open education platform designed to be equally usable by blind, visually impaired and sighted learners. It offers audio and text lessons grouped by category, an e-library of PDF books, video lessons, a custom admin panel for managing all content, Google login, and a fully translated interface in Uzbek, Russian and English. Built with Django, django-modeltranslation, social-auth, Bootstrap 5, PostgreSQL (SQLite for local development), WhiteNoise and Gunicorn.
 
-## Screenshots
 
 ## How to run
 
